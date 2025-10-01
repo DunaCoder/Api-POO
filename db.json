@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "nombre": "Producto A",
+        "precio": 25.99,
+        "descripcion": "Un producto del monton"
+    },
+    {
+        "id": 2,
+        "nombre": "Producto B",
+        "precio": 49.95,
+        "descripcion": "Otro producto asombroso"
+    },
+    {
+        "id": 3,
+        "nombre": "Producto C",
+        "precio": 12.5,
+        "descripcion": "Un producto econ\u00c3\u00b3mico"
+    },
+    {
+        "id": 4,
+        "nombre": "Producto D",
+        "precio": 112.5,
+        "descripcion": "Un producto costoso"
+    },
+    {
+        "id": 5,
+        "nombre": "Producto E",
+        "precio": 79.99,
+        "descripcion": "Un producto popular"
+    },
+    {
+        "id": 6,
+        "nombre": "Producto x",
+        "precio": 28.99,
+        "descripcion": "Un producto propio"
+    },
+    {
+        "nombre": "Producto Editado",
+        "precio": 28.99,
+        "descripcion": "Un producto propio",
+        "id": 7
+    }
+]
