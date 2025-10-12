@@ -1,6 +1,7 @@
 from typing import List, Optional
 from pydantic import BaseModel
 from fastapi import FastAPI
+from fastapi import HTTPException
 import os
 
 app = FastAPI()
@@ -57,7 +58,7 @@ class GestorProductos:
     def actualizar(self, item_id: int, item_update: ItemCreate) -> Optional[Item]:
         item = self.obtener_por_id(item_id)
         if item:
-            item.name = item_update.name
+            item.nombre = item_update.nombre
             item.description = item_update.description
             self.save_data()
             return item
@@ -71,16 +72,35 @@ class GestorProductos:
             return True
         return False
     
+
+gestor = GestorProductos(DB_FILE)
+
 @app.get("/", include_in_schema=False)
 def root():
     return {"message": "Bienvenido a la API de productos"}
-
+# --- Rutas CRUD ---
 @app.get("/productos", response_model=List[Item])
 def obtener_productos():
-    gestor = GestorProductos(DB_FILE)
     return gestor.obtener_todos()
+@app.get("/productos/{item_id}", response_model=Item)
+def obtener_producto_por_id(item_id: int):
+    return gestor.obtener_por_id(item_id)
 
-# @app.post("/productos", response_model=Item)
-# def crear_producto(item_create: ItemCreate):
-#     gestor = GestorProductos(DB_FILE)
-#     return gestor.crear(item_create)
+@app.post("/productos", response_model=Item, status_code=201)
+def crear_producto(item_create: ItemCreate):
+    return gestor.crear(item_create)
+
+
+@app.put("/productos/{item_id}", response_model=Item)
+def actualizar_producto(item_id: int, item_update: ItemCreate):
+    item = gestor.actualizar(item_id, item_update)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Producto no encontrado")
+    return item
+
+@app.delete("/productos/{item_id}", status_code=204)
+def eliminar_producto(item_id: int):
+    success = gestor.eliminar(item_id)
+    if not success:
+        raise HTTPException(status_code=404, detail="Producto no encontrado")
+    return
